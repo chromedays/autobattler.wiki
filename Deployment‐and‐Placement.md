@@ -79,7 +79,7 @@ if k mod 2 == 1: return Footprint(w = f.d, d = f.w)   # w와 d를 바꿈
 else:            return f                              # 0도 또는 180도
 ```
 
-참고: 직사각형의 4분의 1 회전은 가로세로를 바꾸는 것이므로, 돌린 footprint도 칸 수는 같다. **[기본]** "가로" 방향은 "세로" 방향보다 모델을 옆으로(x 방향) 더 넓게 퍼뜨린다.
+참고: 직사각형의 4분의 1 회전은 가로세로를 바꾸는 것이므로, 돌린 footprint도 칸 수는 같다. **[기본]** "가로" 방향은 "세로" 방향보다 모델을 옆으로(x 방향) 더 많이, 깊이로(z 방향) 더 적은 행으로 세운다([§5](#5-생성-위치-배정)). 배치 AI에게 이 차이는 메타데이터일 뿐이며 점유에는 영향을 주지 않는다.
 
 ## 4. 점유 검사
 
@@ -111,7 +111,7 @@ rectA.origin.x < rectB.origin.x + rectB.w AND rectA.origin.x + rectA.w > rectB.o
 rectA.origin.z < rectB.origin.z + rectB.d AND rectA.origin.z + rectA.d > rectB.origin.z
 ```
 
-**[결정]** 거절은 사유와 함께 배치 UI에 알린다. 사유는 `OVERLAP`, `OUT_OF_BOUNDS`(놓는 쪽의 구역 밖), `LOCKED`(이전 라운드에 놓은 분대, [§6](#6-라운드-간-유지) 참고)이다.
+**[결정]** 거절은 사유와 함께 배치 UI에 알린다. 사유는 `OVERLAP`, `OUT_OF_BOUNDS`(놓는 쪽의 구역 밖), `LOCKED`(이전 라운드에 놓은 분대, [§6](#6-라운드-간-유지)) 중 하나다. 몰래 고치거나 옮기지 않는다.
 
 ## 5. 생성 위치 배정
 
@@ -138,7 +138,7 @@ spacing = min(W / columns, D / rows)
 
 - `(rect, squad_size, altitude)`가 같으면 결과가 같다.
 - 개수는 정확히 `squad_size`다. 모델이 하나인 분대는 footprint 중심에 선다.
-- **두** 방향 모두에서 `spacing >= 2 × radius_m`이며, 로드할 때 검사한다([유닛 설계 문서](Unit-Design-Document#로드-시-검증)). 모든 유닛이 이 조건을 만족해야 한다.
+- **두** 방향 모두에서 `spacing >= 2 × radius_m`이며, 로드할 때 검사한다([유닛 설계 문서](Unit-Design-Document#로드-시-검증)). 모델마다 자기 몫의 가운데에 서므로, 이 조건이 지켜지면 모든 히트박스가 footprint 안에 들어간다.
 
 계산 예(CellSize 2 m):
 
@@ -152,7 +152,7 @@ spacing = min(W / columns, D / rows)
 
 모델이 하나인 분대는 footprint 중심에 서며, 한도는 footprint 짧은 변의 절반이다.
 
-**footprint당 모델 수는 칸 수에 묶이지 않는다.** 로스터는 일부러 한 칸에 여러 모델을 놓는다. Scout Swarm은 5 × 2(10칸) footprint에 모델 24개를 놓는다.
+**footprint당 모델 수는 칸 수에 묶이지 않는다.** 로스터는 일부러 한 칸에 여러 모델을 놓는다. Scout Swarm은 5 × 2(10칸) footprint에 모델 24개를 생성한다. 수용량은 위의 간격 규칙으로만 제한된다.
 
 **[결정]** 공중 모델은 자기 `altitude_m`에서 생성된다([D-08](Implementation%E2%80%90Decisions#d-08-공중-고도)).
 
@@ -163,5 +163,5 @@ spacing = min(W / columns, D / rows)
 - 놓인 분대는 매치가 끝날 때까지 자기 footprint를 유지한다. footprint는 라운드 사이에도, 전투 중에도 예약된 상태로 남는다.
 - 배치 단계 동안 **그 단계에서** 산 분대는 단계가 끝날 때까지 옮기거나, 돌리거나, 전액 환불로 뺄 수 있다.
 - 이전 라운드에 놓은 분대는 **고정**된다. 옮기거나, 돌리거나, 빼려고 하면 `LOCKED`로 거절한다.
-- 라운드가 시작되면 모든 분대가 자기 footprint에 모든 모델을 HP와 실드 HP가 가득 찬 채로 생성한다([§5](#5-생성-위치-배정)). 이전 라운드에 파괴된 모델도 다시 생성된다.
+- 라운드가 시작되면 모든 분대가 자기 footprint에 모든 모델을 HP와 실드 HP가 가득 찬 채로 생성한다([§5](#5-생성-위치-배정)). 이전 라운드에 파괴된 모델도 마찬가지다.
 - 전투 중에는 격자가 관여하지 않으며, 모델은 월드 공간에서 연속적으로 움직인다.
