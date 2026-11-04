@@ -11,12 +11,12 @@
 
 ## 시스템 개요
 
-라운드제 전략 오토배틀러다. 플레이어는 배치 단계에서 분대를 산다. 그 뒤 전투는 한쪽이 전멸하거나 90초 제한에 닿을 때까지 자동으로 진행되고([D-24](Implementation%E2%80%90Decisions#d-24-라운드-제한)). 한 라운드가 끝나면 군대 전체가 온전한 상태로 돌아오고, 플레이어는 다시 배치한다.
+라운드제 전략 오토배틀러다. 플레이어는 배치 단계에서 분대를 산다. 그 뒤 전투는 한쪽이 전멸하거나 90초 제한에 닿을 때까지 자동으로 진행되고([D-24](Implementation%E2%80%90Decisions#d-24-라운드-종료와-점수)), 모든 분대는 다음 라운드에 온전한 상태로 돌아온다([D-18](Implementation%E2%80%90Decisions#d-18-footprint-유지)). 유닛별로 저작한 값은 모두 [유닛 수치](Unit%E2%80%90Stats)에 있다. 이 문서는 실행 중 객체 모델, 설정 계약, 유닛 상태 기계를 정의한다. 시뮬레이션은 30 Hz 고정 틱으로 돌며([D-01](Implementation%E2%80%90Decisions#d-01-시뮬레이션-타임스텝)), 엔진과 스레딩 모델은 정하지 않는다.
 
 **알려진 불변 조건(현재 CSV 기준):**
 
-- 조준 난수가 설정되어 있지 않다: 모든 유닛이 `launch_spread_deg = 0`, `aim_point_scatter_m = 0`이다. 전투는 [D-12](Implementation%E2%80%90Decisions#d-12-조준-난수)에 따라 결정적이다. [전투 규칙](Combat%E2%80%90Rules)도 참고한다.
-- `GuidedProjectile`을 쓰는 유닛은 정확히 하나(`U06 Interceptor`), `Melee`를 쓰는 유닛도 하나(`U01 Scout Swarm`)이고, 나머지 모든 유닛은 `StraightProjectile`을 쓴다. (구현 시 각 유닛을 보고 확인.)
+- 조준 난수가 설정되어 있지 않다: 모든 유닛이 `launch_spread_deg = 0`, `aim_point_scatter_m = 0`이다. 전투는 [D-12](Implementation%E2%80%90Decisions#d-12-결정론)에서 정의한 대로 결정론적이다.
+- `GuidedProjectile`을 쓰는 유닛은 정확히 하나(`U06 Interceptor`), `Melee`를 쓰는 유닛도 하나(`U01 Scout Swarm`)이고, 나머지 여덟은 `UnguidedProjectile`을 쓴다.
 
 ## 엔티티 모델
 
@@ -31,9 +31,9 @@ ProjectileInstance    WeaponInstance가 공격할 때 만듦; 이동 + 소멸 �
 **소유와 수명:**
 
 - `UnitDefinition`은 로드할 때 한 번 만들어 공유한다. 구현은 실행 중에 이것을 바꿔서는 안 된다.
-- `SquadInstance`는 매치 내내 자기 footprint에 남는다. 매 라운드 HP와 실드 HP가 가득 찬 모델 `squad_size`개를 모두 생성하며, 이전 라운드에 입은 피해는 남지 않는다.
-- `ModelInstance`는 자기 HP, 실드 HP, 트랜스폼(위치 + 방향), 현재 대상 핸들, 교전 플래그, 공격 쿨다운 타이머를 갖는다. 같은 분대의 두 모델은 HP를 공유하지 않으며, 개별로 죽는다.
-- `WeaponInstance`는 `ProjectileInstance`를 만든다. 근접 무기(Scout Swarm)는 투사체를 **하나도** 만들지 않는다. 공격은 6 m 사거리 안에서만 일어나며, 투사체 속도는 `projectile_speed_mps`를 따른다.
+- `SquadInstance`는 매치 내내 자기 footprint에 남는다. 매 라운드 HP와 실드 HP가 가득 찬 모델 `squad_size`개를 모두 생성하며, 이전 라운드에 파괴된 모델도 포함한다([D-18](Implementation%E2%80%90Decisions#d-18-footprint-유지)). 한 라운드 안에서는 양쪽 모두에 살아 있는 모델이 하나라도 있는 동안 전투가 계속된다.
+- `ModelInstance`는 자기 HP, 실드 HP, 트랜스폼(위치 + 방향), 현재 대상 핸들, 교전 플래그, 공격 쿨다운 타이머를 갖는다. 같은 분대의 두 모델은 HP를 나누지 않는다.
+- `WeaponInstance`는 `ProjectileInstance`를 만든다. 근접 무기(Scout Swarm)는 투사체를 **하나도** 만들지 않는다. 공격은 6 m 사거리 안에서 즉시 피해 사건으로 처리된다. 사거리 값이 피해 트리거이며, 따로 물리적 접촉을 요구하지 않는다([D-13](Implementation%E2%80%90Decisions#d-13-근접-피해-전달)).
 
 **설정이 아닌 실행 중 상태**(`unit_stats.csv`에 저장해서는 안 됨):
 
@@ -68,7 +68,7 @@ SpawnSlot
 | `radius_m` 또는 `height_m`이 빈칸이거나 <= 0 | 로드 오류 |
 | `unit_layer = Air`인데 `altitude_m`이 빈칸이거나 <= 0 | 로드 오류 |
 | `unit_layer = Ground`인데 `altitude_m`이 있음 | 로드 오류 |
-| 어느 footprint 방향에서든 생성 배치 간격이 `2 × radius_m`보다 작음([배치와 위치 지정 §5](Deployment%E2%80%90and%E2%80%90Placement#5-생성-배치)) | 로드 오류 |
+| 어느 footprint 방향에서든 생성 배치 간격이 `2 × radius_m`보다 작음([배치와 위치 지정 §5](Deployment%E2%80%90and%E2%80%90Placement#5-생성-위치-배정)) | 로드 오류 |
 
 ### 빈칸과 0
 
@@ -82,7 +82,7 @@ SpawnSlot
 
 ## 유닛 생명주기
 
-**[결정]** 참조 상태 기계([D-20](Implementation%E2%80%90Decisions#d-20-대상-유지), [D-21](Implementation%E2%80%90Decisions#d-21-교전-상태), [D-22](Implementation%E2%80%90Decisions#d-22-일제-사격-동기화))이다. `ModelInstance`는 이 기계를 따른다.
+**[결정]** 참조 상태 기계([D-20](Implementation%E2%80%90Decisions#d-20-대상-유지), [D-21](Implementation%E2%80%90Decisions#d-21-사거리-측정과-정지-거리)). 겉으로 보이는 동작이 아래 전이 규칙과 같다면 구현은 상태를 더 써도 된다. `ModelDestroyed`는 모델 단위 상태다. 분대는 모델이 하나라도 살아 있는 동안 전투에 남는다.
 
 ```text
 [라운드 시작: HP와 실드 HP 가득, 쿨다운 0으로 생성]
@@ -108,11 +108,11 @@ any --(틱 끝에 HP가 0이 됨)--> ModelDestroyed
 | `Engaged` | 대상이 죽거나 무효가 됨 | `Seeking`, `Engaged`, `NoTarget` | 놓아주고 즉시 다시 고름(같은 틱에 새 대상과 교전할 수 있음) |
 | any | 틱 끝에 HP가 0이 됨 | `ModelDestroyed` | 모델을 없앰. 분대는 다른 모델이 살아 있는 동안 남음 |
 
-예전에 정해지지 않았던 스케줄 문제는 모두 결정되었다: 틱 속도([D-01](Implementation%E2%80%90Decisions#d-01-시뮬레이션-타임스텝)), 첫 공격([D-02](Implementation%E2%80%90Decisions#d-02-첫-공격-타이밍)), 대상 재선택([D-03](Implementation%E2%80%90Decisions#d-03-대상-재선택)), 일제 사격([D-22](Implementation%E2%80%90Decisions#d-22-일제-사격-동기화)).
+예전에 정해지지 않았던 스케줄 문제는 모두 결정되었다: 틱 속도([D-01](Implementation%E2%80%90Decisions#d-01-시뮬레이션-타임스텝)), 첫 공격 시점([D-02](Implementation%E2%80%90Decisions#d-02-첫-공격-시점)), 같은 거리 동률([D-03](Implementation%E2%80%90Decisions#d-03-같은-거리-대상의-동률-처리)), 대상이 바뀔 때의 쿨다운([D-04](Implementation%E2%80%90Decisions#d-04-대상이-바뀔-때의-쿨다운)), 동시 공격과 죽음([D-24](Implementation%E2%80%90Decisions#d-24-라운드-종료와-점수)).
 
 ## 틱별 처리 순서
 
-**[결정]** 정해진 순서([D-01](Implementation%E2%80%90Decisions#d-01-시뮬레이션-타임스텝), [D-12](Implementation%E2%80%90Decisions#d-12-조준-난수))이다. 이 순서를 바꾸면 결과가 달라진다.
+**[결정]** 정해진 순서([D-01](Implementation%E2%80%90Decisions#d-01-시뮬레이션-타임스텝), [D-12](Implementation%E2%80%90Decisions#d-12-결정론), [D-24](Implementation%E2%80%90Decisions#d-24-라운드-종료와-점수)). 모델에 대한 모든 반복은 슬롯 순서로 돈다([D-03](Implementation%E2%80%90Decisions#d-03-같은-거리-대상의-동률-처리)). `dt = 1/30 s`이다.
 
 ```text
 tick(round):
@@ -131,7 +131,7 @@ tick += 1
 if round_over(): 라운드 점수 계산                              # 전투 규칙 §8
 ```
 
-실드 피격은 피해 사건이 생기는 순서대로 실드 HP를 즉시 바꾼다. HP 피해는 `end_of_tick`까지 보류되므로, 이번 틱에 죽는 모델도 이번 틱의 공격은 한다. 이번 틱에 죽은 모델의 투사체는 계속 날아가고, 그 피해도 적용된다.
+실드 피격은 피해 사건이 생기는 순서대로 실드 HP를 즉시 바꾼다. HP 피해는 `end_of_tick`까지 보류되므로, 이번 틱에 죽는 모델도 이번 틱의 공격은 한다. 이번 틱에 생긴 투사체는 같은 틱에 전진한다.
 
 ## 데이터 관계
 
@@ -147,5 +147,5 @@ UnitDefinition (불변)
 
 **개수 관계:**
 
-- `SquadInstance.squad_size`는 `UnitDefinition.squad_size`에서 온다. 크기 1인 분대는 모델 하나와 HP 풀 하나를 가지며, 단일 유닛으로 동작한다(분대 보너스 없음).
+- `SquadInstance.squad_size`는 `UnitDefinition.squad_size`에서 온다. 크기 1인 분대는 모델 하나와 HP 풀 하나를 가지며, 단일 유닛용 코드 경로를 따로 두지 않는다.
 - `WeaponInstance.hits_or_shots_per_attack`은 공격 한 번이 만드는 `ProjectileInstance` 수(근접이면 피해 사건 수)를 정한다.
