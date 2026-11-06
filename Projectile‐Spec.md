@@ -271,6 +271,7 @@ target_loss_behavior: ContinueStraight
 | `interceptable` | false |
 | Projectile HP | 쓰지 않음(CSV 열이며 항상 빔) |
 | `retargeting_allowed` | 유도 전용: `false` (비유도와 근접에는 기본값 없음) |
+| `target_priority` | `target_layer = Both`일 때: `Ground` |
 
 ### 7.2 열
 
@@ -283,6 +284,7 @@ target_loss_behavior: ContinueStraight
 | `roles` | 문자열 | 쉼표로 구분한 태그. 메타데이터일 뿐 |
 | `unit_layer` | 열거형 | `Ground` 또는 `Air`. 유닛이 차지하는 레이어 |
 | `target_layer` | 열거형 | `Ground`, `Air`, `Both`. 무기가 맞힐 수 있는 레이어 |
+| `target_priority` | 열거형 또는 빈칸 | `Ground` 또는 `Air`. `target_layer = Both`인 무기가 지상과 공중 중 먼저 고를 레이어. `Air`는 사거리 안의 공중 후보를 30 m 가깝게 본다. 빈칸은 `Ground`. `target_layer`가 `Both`가 아니면 빈칸([D-25](Implementation%E2%80%90Decisions#d-25-지상과-공중-사이의-대상-우선순위)) |
 | `footprint_w`, `footprint_d` | 정수 | 배치 격자 칸 수. [배치와 위치 지정](Deployment%E2%80%90and%E2%80%90Placement) 참고 |
 | `radius_m` | 수, m | 히트박스 원기둥 반지름, > 0. 분리 무게(`radius_m²`)와 생성 간격 한도도 정한다([D-06](Implementation%E2%80%90Decisions#d-06-충돌-형상과-히트박스), [D-07](Implementation%E2%80%90Decisions#d-07-분대-생성-간격), [D-19](Implementation%E2%80%90Decisions#d-19-경로-탐색과-모델-간-충돌-회피)) |
 | `height_m` | 수, m | 히트박스 원기둥 높이, > 0 |

@@ -1,4 +1,4 @@
-**[결정]** 태그가 붙은 규칙은 [구현 결정](Implementation%E2%80%90Decisions)에서 정한 것이다(2026-10-15).
+**[결정]** 태그가 붙은 규칙은 [구현 결정](Implementation%E2%80%90Decisions)에서 정한 것이다(D-01~D-24는 2026-10-15, D-25는 2026-11-05).
 
 ## 관련 문서
 
@@ -7,7 +7,7 @@
 | [전투 규칙](Combat%E2%80%90Rules) | 대상 선택, 이동, 공격 주기, 피해 파이프라인, 범위 피해, 라운드 종료와 점수 |
 | [배치와 위치 지정](Deployment%E2%80%90and%E2%80%90Placement) | 전장, 격자 좌표, footprint, 회전, 배치 검증, 생성 위치, 라운드 간 유지 |
 | [투사체 사양](Projectile%E2%80%90Spec) | 이동 방정식, 유도, 궤적, 충돌, 소멸 |
-| [구현 결정](Implementation%E2%80%90Decisions) | 결정 기록(D-01~D-24)과 현재 빌드에 미치는 영향 |
+| [구현 결정](Implementation%E2%80%90Decisions) | 결정 기록(D-01~D-25)과 현재 빌드에 미치는 영향 |
 
 ## 시스템 개요
 
@@ -68,6 +68,7 @@ SpawnSlot
 | `radius_m` 또는 `height_m`이 빈칸이거나 <= 0 | 로드 오류 |
 | `unit_layer = Air`인데 `altitude_m`이 빈칸이거나 <= 0 | 로드 오류 |
 | `unit_layer = Ground`인데 `altitude_m`이 있음 | 로드 오류 |
+| `target_layer`가 `Both`가 아닌데 `target_priority`가 있음([D-25](Implementation%E2%80%90Decisions#d-25-지상과-공중-사이의-대상-우선순위)) | 로드 오류 |
 | 어느 footprint 방향에서든 생성 배치 간격이 `2 × radius_m`보다 작음([배치와 위치 지정 §5](Deployment%E2%80%90and%E2%80%90Placement#5-생성-위치-배정)) | 로드 오류 |
 
 ### 빈칸과 0
@@ -78,7 +79,7 @@ SpawnSlot
 
 ### 역할은 메타데이터
 
-`roles` 열은 표시와 분류용 메타데이터일 뿐이다. AI, 타게팅, 이동 동작을 바꿔서는 안 된다. 프로토타입에는 역할별 동작 훅이 없다.
+`roles` 열은 표시와 분류용 메타데이터일 뿐이다. AI, 타게팅, 이동 동작을 바꿔서는 안 된다. 프로토타입에는 역할별 동작 훅이 없다. `Anti-Air` 역할도 마찬가지다. 지상과 공중 중 무엇을 먼저 고를지는 `target_priority` 열이 정한다([D-25](Implementation%E2%80%90Decisions#d-25-지상과-공중-사이의-대상-우선순위)).
 
 ## 유닛 생명주기
 
