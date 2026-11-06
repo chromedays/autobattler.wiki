@@ -54,14 +54,14 @@
 
 ```csv
 unit_id,name,cost,squad_size,roles,unit_layer,target_layer,footprint_w,footprint_d,radius_m,height_m,altitude_m,hp,armor,shield_hp,move_speed,range,damage,attack_interval,hits_or_shots_per_attack,splash_radius,attack_type,initial_speed_mps,forward_acceleration_mps2,max_speed_mps,lifetime_s,max_travel_m,collision_radius_m,gravity_scale,turn_rate_deg_s,guidance_delay_s,guidance_mode,aim_point_scatter_m,launch_spread_deg,piercing_count,interceptable,projectile_hp,trajectory_mode,arc_height_m,retargeting_allowed,target_loss_behavior,target_leading
-U01,Scout Swarm,50,24,"Chaff/Screen,Flanker",Ground,Ground,5,2,0.5,0.8,,45,0,,15,6,7,0.7,1,0,Melee,,,,,,,,,,,,,,,,,,,,,,,,
-U02,Rifle Squad,100,12,"Chaff/Screen,Anti-Air",Ground,Both,4,2,0.6,1.8,,80,0,,7,60,13,0.65,1,0,UnguidedProjectile,180,0,,1.0,90,0.05,0,,,,,0,0,0,false,,Straight,,,,true
-U03,Auto Cannon,150,2,"Chaff Clear,Midline DPS",Ground,Ground,4,2,1.2,2.0,,450,5,,7,50,22,0.25,2,2.5,UnguidedProjectile,140,0,,1.0,80,0.12,0,,,,,0,0,0,false,,Straight,,,,true
-U04,Shield Guard,150,1,"Tank/Anchor,Support(future)",Ground,Ground,3,3,2.0,3.5,,2000,20,500,5,12,50,1.5,1,0,UnguidedProjectile,80,0,,0.5,25,0.15,0,,,,,0,0,0,false,,Straight,,,,true
-U05,Fast Raider,175,3,"Flanker/Diver,Carry",Ground,Ground,3,2,0.9,1.2,,260,0,,18,10,75,0.7,1,0,UnguidedProjectile,140,0,,0.5,40,0.1,0,,,,,0,0,0,f,alse,,Straight,,,true
+U01,Scout Swarm,50,24,"Chaff/Screen,Flanker",Ground,Ground,5,2,0.5,0.8,,45,0,,15,6,7,0.7,1,0,Melee,,,,,,,,,,,,,,,,,,,,
+U02,Rifle Squad,100,12,"Chaff/Screen,Anti-Air",Ground,Both,4,2,0.6,1.8,,80,0,,7,60,13,0.65,1,0,UnguidedProjectile,180,0,,1.0,90,0.05,0,,,,0,0,0,false,,Straight,,,,true
+U03,Auto Cannon,150,2,"Chaff Clear,Midline DPS",Ground,Ground,4,2,1.2,2.0,,450,5,,7,50,22,0.25,2,2.5,UnguidedProjectile,140,0,,1.0,80,0.12,0,,,,0,0,0,false,,Straight,,,,true
+U04,Shield Guard,150,1,"Tank/Anchor,Support(future)",Ground,Ground,3,3,2.0,3.5,,2000,20,500,5,12,50,1.5,1,0,UnguidedProjectile,80,0,,0.5,25,0.15,0,,,,0,0,0,false,,Straight,,,,true
+U05,Fast Raider,175,3,"Flanker/Diver,Carry",Ground,Ground,3,2,0.9,1.2,,260,0,,18,10,75,0.7,1,0,UnguidedProjectile,140,0,,0.5,40,0.1,0,,,,0,0,0,false,,Straight,,,,true
 U06,Interceptor,200,4,"Anti-Air,Chaff Clear",Air,Both,4,2,0.9,0.6,10,230,0,,20,55,32,0.45,2,0,GuidedProjectile,50,100,120,2.5,200,0.15,0,240,0.05,PredictiveInterception,0,0,0,false,,Straight,,false,ContinueStraight,true
-U07,Field Support,200,1,"Support(future),Control(future)",Ground,Ground,3,2,1.5,2.5,,700,5,,6,35,15,1.0,1,0,UnguidedProjectile,120,0,,1.0,60,0.1,0,,,,,,0,0,0,false,,Straight,,,true
-U08,Railgun,250,1,"Anti-Tank,Carry",Ground,Ground,2,2,1.2,2.5,,750,5,,6,90,600,3.0,1,0,UnguidedProjectile,400,0,,0.5,130,0.08,0,,,,,0,0,0,false,,Straight,,,,true
-U09,Sky Bomber,275,1,"Siege,Chaff Clear",Air,Ground,4,3,2.5,1.5,10,1050,5,,9,85,300,3.5,1,7,UnguidedProjectile,45,0,,5.0,200,0.25,0,,,,,0,0,0,false,,ScriptedArc,20,false,,false
-U10,Artillery Platform,300,1,"Siege,Chaff Clear",Ground,Ground,3,3,2.0,3.0,,900,10,,3,130,350,4.0,1,8,UnguidedProjectile,55,0,,6.0,260,0.35,0,,,,,0,0,0,false,,ScriptedArc,30,false,,false
+U07,Field Support,200,1,"Support(future),Control(future)",Ground,Ground,3,2,1.5,2.5,,700,5,,6,35,15,1.0,1,0,UnguidedProjectile,120,0,,1.0,60,0.1,0,,,,0,0,0,false,,Straight,,,,true
+U08,Railgun,250,1,"Anti-Tank,Carry",Ground,Ground,2,2,1.2,2.5,,750,5,,6,90,600,3.0,1,0,UnguidedProjectile,400,0,,0.5,130,0.08,0,,,,0,0,0,false,,Straight,,,,true
+U09,Sky Bomber,275,1,"Siege,Chaff Clear",Air,Ground,4,3,2.5,1.5,10,1050,5,,9,85,300,3.5,1,7,UnguidedProjectile,45,0,,5.0,200,0.25,0,,,,0,0,0,false,,ScriptedArc,20,false,,false
+U10,Artillery Platform,300,1,"Siege,Chaff Clear",Ground,Ground,3,3,2.0,3.0,,900,10,,3,130,350,4.0,1,8,UnguidedProjectile,55,0,,6.0,260,0.35,0,,,,0,0,0,false,,ScriptedArc,30,false,,false
 ```
