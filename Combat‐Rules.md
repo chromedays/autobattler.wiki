@@ -1,5 +1,7 @@
 **[결정]** 태그가 붙은 규칙은 [구현 결정](Implementation%E2%80%90Decisions)에서 정한 것(D-01~D-24는 2026-10-15, [D-25](Implementation%E2%80%90Decisions#d-25-지상과-공중-사이의-대상-우선순위)는 2026-11-05)이다. **[기본]**은 원래 설계, **[미결]**은 정해지지 않은 것이다. 지금 **[미결]** 태그가 붙은 규칙은 없다.
 
+그림은 이해를 돕는 설명이다. 그림과 본문이 다르면 본문이 이긴다.
+
 ## 1. 레이어와 대상 유효성
 
 - **[기본]** `unit_layer`는 `Ground`와 `Air` 중 하나다. `unit_layer = Air`인 유닛은 `altitude_m`이 있다. 대상을 고를 때 레이어 제한은 없다: 지상 유닛도 공중 유닛을 쏠 수 있다. 공중 모델의 히트박스는 `altitude_m`부터 `altitude_m + height_m`까지다.
@@ -50,6 +52,8 @@ update_target(model, tick):
 - **[결정]** 우선순위는 대상을 고르는 순간에만 작용한다. 교전 중인 모델은 [D-20](Implementation%E2%80%90Decisions#d-20-대상-유지)대로 대상을 유지한다. 대공 특화 모델도 지상 대상과 교전하는 동안에는 공중 유닛이 사거리에 들어와도 대상을 바꾸지 않는다.
 - **[결정]** 후보는 보정 거리, 레이어 순위, 생성 슬롯 번호([D-03](Implementation%E2%80%90Decisions#d-03-같은-거리-대상의-동률-처리)) 순서로 비교한다.
 
+![지상 후보 G와 공중 후보 A의 거리에 따라 고르는 대상. Ground는 더 가까운 쪽, Air는 range 안의 A를 30 m 가깝게 본다](images/combat-target-priority.svg)
+
 ```text
 selection_key(model, c):
     d = distance_xz(model, c)                       # 지면 평면, 중심 사이 (D-21)
@@ -94,6 +98,15 @@ nearest_valid_enemy(model):
 - **[결정]** 실드 HP가 0보다 큰 모델이 맞은 공격은 실드가 통째로 흡수한다. 공격이 남은 실드보다 크면 실드는 0이 되고 남는 피해는 버려진다. 실드 피격에는 방어력을 적용하지 않는다([D-05](Implementation%E2%80%90Decisions#d-05-실드와-방어력의-상호작용)).
 - **[결정]** 실드 HP는 라운드 중에 회복되지 않는다. 모든 모델은 매 라운드 HP와 실드 HP가 가득 찬 채로 시작한다([D-10](Implementation%E2%80%90Decisions#d-10-실드-회복)).
 - **[결정]** HP 피해는 틱 동안 더해졌다가 틱 끝에 적용되므로, 한 틱의 죽음은 모두 동시다. HP가 0이 된 모델도 그 틱에 무기가 준비되어 있었다면 이미 발사했다([D-24](Implementation%E2%80%90Decisions#d-24-라운드-종료와-점수)).
+
+```mermaid
+flowchart LR
+    ev["피해 사건<br/>raw_damage"] --> q{"shield > 0?"}
+    q -- 예 --> sh["shield = max(0, shield − raw_damage)<br/>즉시 적용. 남는 피해는 버리고<br/>방어력은 적용하지 않는다"]
+    q -- 아니오 --> hp["hp_damage = max(1, raw_damage − armor)"]
+    hp --> pend["pending_hp_damage에 더한다"]
+    pend --> eot["틱 끝: HP에 한꺼번에 적용<br/>HP가 0이 된 모델은 함께 죽는다"]
+```
 
 ```text
 def apply_damage(target, raw_damage, source_model, tick):

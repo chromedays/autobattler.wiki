@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-labelledby="t d">
+<title id="t">스윕 충돌 검사</title>
+<desc id="d">U08 탄은 한 틱에 13.3 m를 간다. 끝점만 검사하면 반지름 0.9 m인 대상을 건너뛰어 놓치고, 스텝 전체를 스윕하면 t ≈ 0.38에서 처음 닿는다.</desc>
+<style>
+svg{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,0.12);--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--track:#cde2fb;--neutral:#f0efec}
+@media (prefers-color-scheme: dark){svg{--bg:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,0.12);--s1:#3987e5;--s2:#d95926;--s3:#199e70;--track:#0d366b;--neutral:#2c2c2a}}
+.frame{fill:var(--bg);stroke:var(--border)}
+text{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif;fill:var(--ink);font-size:13px}
+.t2{fill:var(--ink2)} .tm{fill:var(--muted)} .b{font-weight:600} .tw{fill:#fff}
+.mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--axis);stroke-width:1;fill:none}
+.k{stroke:var(--ink2);stroke-width:1.5;fill:none}
+.km{stroke:var(--muted);stroke-width:1;fill:none}
+.l1,.l2,.l3,.lk{stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.l1{stroke:var(--s1)} .l2{stroke:var(--s2)} .l3{stroke:var(--s3)} .lk{stroke:var(--ink2)}
+.f1{fill:var(--s1)} .f2{fill:var(--s2)} .f3{fill:var(--s3)} .fk{fill:var(--ink2)}
+.fm{fill:var(--muted)} .fi{fill:var(--ink)} .fbg{fill:var(--bg)}
+.w1{fill:var(--s1);fill-opacity:.13} .w2{fill:var(--s2);fill-opacity:.13}
+.w3{fill:var(--s3);fill-opacity:.13} .wn{fill:var(--neutral)} .trk{fill:var(--track)}
+.r1{fill:var(--s1);fill-opacity:.22} .r2{fill:var(--s2);fill-opacity:.22}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:2 3}
+.ring{stroke:var(--bg);stroke-width:2}
+</style>
+<rect x="0.5" y="0.5" width="759" height="349" rx="10" class="frame"/>
+<text x="24.0" y="34.0" class="b" font-size="16">스윕 검사: 끝점만 보면 빠른 탄이 대상을 건너뛴다 (§4)</text>
+<text x="24.0" y="56.0" class="t2" font-size="13">U08 Railgun 탄(400 m/s)의 한 틱 = 13.3 m. 위에서 본 모습, 축척 같음. 대상은 반지름 0.9 m(U05).</text>
+<text x="24.0" y="100.0" class="b" font-size="13">끝점 겹침만 검사</text>
+<circle cx="322.0" cy="150.0" r="37.8" class="w2"/>
+<circle cx="322.0" cy="150.0" r="37.8" class="l2"/>
+<line x1="70.0" y1="150.0" x2="630.0" y2="150.0" class="km dot"/>
+<text x="369.8" y="180.0" class="t2" font-size="12">두 끝점 모두 대상 밖 → 놓침</text>
+<circle cx="70.0" cy="150.0" r="6.0" class="fbg"/>
+<circle cx="70.0" cy="150.0" r="4.0" class="f1"/>
+<circle cx="630.0" cy="150.0" r="6.0" class="fbg"/>
+<circle cx="630.0" cy="150.0" r="4.0" class="f1"/>
+<text x="70.0" y="136.0" font-size="13" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">p</tspan></text>
+<text x="630.0" y="136.0" font-size="13" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">p′ = p + v·dt</tspan></text>
+<text x="24.0" y="212.0" class="b" font-size="13">스텝 전체를 스윕 (사양)</text>
+<circle cx="322.0" cy="262.0" r="37.8" class="w2"/>
+<circle cx="322.0" cy="262.0" r="37.8" class="l2"/>
+<line x1="70.0" y1="262" x2="630.0" y2="262" style="stroke:var(--s1);stroke-opacity:.35;stroke-width:8.7;stroke-linecap:round"/>
+<line x1="70.0" y1="262.0" x2="630.0" y2="262.0" class="l1"/>
+<circle cx="280.8" cy="262.0" r="6.4" class="f1"/>
+<circle cx="280.8" cy="262.0" r="7.0" class="k"/>
+<text x="70.0" y="292.0" class="t2" font-size="12">처음 닿는 곳 t = 0.38 → 명중</text>
+<circle cx="70.0" cy="262.0" r="6.0" class="fbg"/>
+<circle cx="70.0" cy="262.0" r="4.0" class="f1"/>
+<circle cx="630.0" cy="262.0" r="6.0" class="fbg"/>
+<circle cx="630.0" cy="262.0" r="4.0" class="f1"/>
+<text x="70.0" y="248.0" font-size="13" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">p</tspan></text>
+<text x="630.0" y="248.0" font-size="13" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">p′ = p + v·dt</tspan></text>
+<line x1="70.0" y1="324.0" x2="630.0" y2="324.0" class="km"/>
+<line x1="70.0" y1="319.0" x2="70.0" y2="329.0" class="km"/>
+<line x1="630.0" y1="319.0" x2="630.0" y2="329.0" class="km"/>
+<text x="350.0" y="318.0" class="t2" font-size="12" text-anchor="middle">13.3 m (한 틱)</text>
+</svg>

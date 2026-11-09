@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" role="img" aria-labelledby="t d">
+<title id="t">지상과 공중 사이의 대상 선택</title>
+<desc id="d">지상 후보 G와 공중 후보 A의 거리에 따라 무엇을 고르는지 보인다. target_priority가 Ground면 더 가까운 쪽, 같으면 G. Air면 range 안의 A를 30 m 가깝게 보고, 같으면 A.</desc>
+<style>
+svg{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,0.12);--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--track:#cde2fb;--neutral:#f0efec}
+@media (prefers-color-scheme: dark){svg{--bg:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,0.12);--s1:#3987e5;--s2:#d95926;--s3:#199e70;--track:#0d366b;--neutral:#2c2c2a}}
+.frame{fill:var(--bg);stroke:var(--border)}
+text{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif;fill:var(--ink);font-size:13px}
+.t2{fill:var(--ink2)} .tm{fill:var(--muted)} .b{font-weight:600} .tw{fill:#fff}
+.mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--axis);stroke-width:1;fill:none}
+.k{stroke:var(--ink2);stroke-width:1.5;fill:none}
+.km{stroke:var(--muted);stroke-width:1;fill:none}
+.l1,.l2,.l3,.lk{stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.l1{stroke:var(--s1)} .l2{stroke:var(--s2)} .l3{stroke:var(--s3)} .lk{stroke:var(--ink2)}
+.f1{fill:var(--s1)} .f2{fill:var(--s2)} .f3{fill:var(--s3)} .fk{fill:var(--ink2)}
+.fm{fill:var(--muted)} .fi{fill:var(--ink)} .fbg{fill:var(--bg)}
+.w1{fill:var(--s1);fill-opacity:.13} .w2{fill:var(--s2);fill-opacity:.13}
+.w3{fill:var(--s3);fill-opacity:.13} .wn{fill:var(--neutral)} .trk{fill:var(--track)}
+.r1{fill:var(--s1);fill-opacity:.22} .r2{fill:var(--s2);fill-opacity:.22}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:2 3}
+.ring{stroke:var(--bg);stroke-width:2}
+</style>
+<rect x="0.5" y="0.5" width="759" height="559" rx="10" class="frame"/>
+<text x="24.0" y="34.0" class="b" font-size="16">지상 후보 G와 공중 후보 A 중 무엇을 고르나 (§2.1)</text>
+<text x="24.0" y="56.0" class="t2" font-size="13">가로축은 G까지, 세로축은 A까지의 지면 평면 거리다. 칠한 영역이 고르는 후보다.</text>
+<rect x="24.0" y="87.0" width="14.0" height="14.0" rx="3" class="r1"/>
+<text x="45.0" y="98.0" font-size="13"><tspan>공중 후보 A를 고름</tspan></text>
+<rect x="178.0" y="87.0" width="14.0" height="14.0" rx="3" class="r2"/>
+<text x="199.0" y="98.0" font-size="13"><tspan>지상 후보 G를 고름</tspan></text>
+<text x="78.0" y="142.0" font-size="13" class="b"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">target_priority = Ground</tspan></text>
+<text x="78.0" y="160.0" class="tm" font-size="12">U02 Rifle Squad, range = 60 m</text>
+<polygon points="78.0,452.0 358.0,452.0 358.0,172.0 78.0,452.0" class="r1"/>
+<polygon points="78.0,172.0 78.0,452.0 358.0,172.0" class="r2"/>
+<line x1="78.0" y1="452.0" x2="78.0" y2="172.0" class="grid"/>
+<line x1="78.0" y1="452.0" x2="358.0" y2="452.0" class="grid"/>
+<text x="78.0" y="469.0" class="tm" font-size="12" text-anchor="middle">0</text>
+<text x="71.0" y="456.0" class="tm" font-size="12" text-anchor="end">0</text>
+<line x1="134.0" y1="452.0" x2="134.0" y2="172.0" class="grid"/>
+<line x1="78.0" y1="396.0" x2="358.0" y2="396.0" class="grid"/>
+<text x="134.0" y="469.0" class="tm" font-size="12" text-anchor="middle">20</text>
+<text x="71.0" y="400.0" class="tm" font-size="12" text-anchor="end">20</text>
+<line x1="190.0" y1="452.0" x2="190.0" y2="172.0" class="grid"/>
+<line x1="78.0" y1="340.0" x2="358.0" y2="340.0" class="grid"/>
+<text x="190.0" y="469.0" class="tm" font-size="12" text-anchor="middle">40</text>
+<text x="71.0" y="344.0" class="tm" font-size="12" text-anchor="end">40</text>
+<line x1="246.0" y1="452.0" x2="246.0" y2="172.0" class="grid"/>
+<line x1="78.0" y1="284.0" x2="358.0" y2="284.0" class="grid"/>
+<text x="246.0" y="469.0" class="tm" font-size="12" text-anchor="middle">60</text>
+<text x="71.0" y="288.0" class="tm" font-size="12" text-anchor="end">60</text>
+<line x1="302.0" y1="452.0" x2="302.0" y2="172.0" class="grid"/>
+<line x1="78.0" y1="228.0" x2="358.0" y2="228.0" class="grid"/>
+<text x="302.0" y="469.0" class="tm" font-size="12" text-anchor="middle">80</text>
+<text x="71.0" y="232.0" class="tm" font-size="12" text-anchor="end">80</text>
+<line x1="358.0" y1="452.0" x2="358.0" y2="172.0" class="grid"/>
+<line x1="78.0" y1="172.0" x2="358.0" y2="172.0" class="grid"/>
+<text x="358.0" y="469.0" class="tm" font-size="12" text-anchor="middle">100</text>
+<text x="71.0" y="176.0" class="tm" font-size="12" text-anchor="end">100</text>
+<rect x="78.0" y="172.0" width="280.0" height="280.0" rx="0" class="axis"/>
+<polyline points="78.0,452.0 358.0,172.0" class="lk"/>
+<text x="240.4" y="278.4" class="t2" font-size="12" text-anchor="end">A = G</text>
+<text x="218.0" y="488.0" class="tm" font-size="12" text-anchor="middle">G까지 거리 (m)</text>
+<text x="38" y="312.0" font-size="12" class="tm" text-anchor="middle" transform="rotate(-90 38 312.0)">A까지 거리 (m)</text>
+<circle cx="190.0" cy="340.0" r="6.5" class="fbg"/>
+<circle cx="190.0" cy="340.0" r="4.5" class="f2"/>
+<text x="200.0" y="332.0" class="b" font-size="12">9.12</text>
+<text x="438.0" y="142.0" font-size="13" class="b"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">target_priority = Air</tspan></text>
+<text x="438.0" y="160.0" class="tm" font-size="12">U06 Interceptor, range = 55 m</text>
+<polygon points="438.0,452.0 718.0,452.0 718.0,172.0 592.0,298.0 508.0,298.0 438.0,368.0" class="r1"/>
+<polygon points="438.0,172.0 438.0,368.0 508.0,298.0 592.0,298.0 718.0,172.0" class="r2"/>
+<line x1="438.0" y1="452.0" x2="438.0" y2="172.0" class="grid"/>
+<line x1="438.0" y1="452.0" x2="718.0" y2="452.0" class="grid"/>
+<text x="438.0" y="469.0" class="tm" font-size="12" text-anchor="middle">0</text>
+<text x="431.0" y="456.0" class="tm" font-size="12" text-anchor="end">0</text>
+<line x1="494.0" y1="452.0" x2="494.0" y2="172.0" class="grid"/>
+<line x1="438.0" y1="396.0" x2="718.0" y2="396.0" class="grid"/>
+<text x="494.0" y="469.0" class="tm" font-size="12" text-anchor="middle">20</text>
+<text x="431.0" y="400.0" class="tm" font-size="12" text-anchor="end">20</text>
+<line x1="550.0" y1="452.0" x2="550.0" y2="172.0" class="grid"/>
+<line x1="438.0" y1="340.0" x2="718.0" y2="340.0" class="grid"/>
+<text x="550.0" y="469.0" class="tm" font-size="12" text-anchor="middle">40</text>
+<text x="431.0" y="344.0" class="tm" font-size="12" text-anchor="end">40</text>
+<line x1="606.0" y1="452.0" x2="606.0" y2="172.0" class="grid"/>
+<line x1="438.0" y1="284.0" x2="718.0" y2="284.0" class="grid"/>
+<text x="606.0" y="469.0" class="tm" font-size="12" text-anchor="middle">60</text>
+<text x="431.0" y="288.0" class="tm" font-size="12" text-anchor="end">60</text>
+<line x1="662.0" y1="452.0" x2="662.0" y2="172.0" class="grid"/>
+<line x1="438.0" y1="228.0" x2="718.0" y2="228.0" class="grid"/>
+<text x="662.0" y="469.0" class="tm" font-size="12" text-anchor="middle">80</text>
+<text x="431.0" y="232.0" class="tm" font-size="12" text-anchor="end">80</text>
+<line x1="718.0" y1="452.0" x2="718.0" y2="172.0" class="grid"/>
+<line x1="438.0" y1="172.0" x2="718.0" y2="172.0" class="grid"/>
+<text x="718.0" y="469.0" class="tm" font-size="12" text-anchor="middle">100</text>
+<text x="431.0" y="176.0" class="tm" font-size="12" text-anchor="end">100</text>
+<rect x="438.0" y="172.0" width="280.0" height="280.0" rx="0" class="axis"/>
+<polyline points="438.0,368.0 508.0,298.0 592.0,298.0 718.0,172.0" class="lk"/>
+<line x1="438.0" y1="298.0" x2="718.0" y2="298.0" class="km dash"/>
+<text x="714.0" y="292.0" class="t2" font-size="12" text-anchor="end">range 55 m</text>
+<text x="460.4" y="379.2" class="t2" font-size="12">A − 30 = G</text>
+<text x="662.0" y="250.4" class="t2" font-size="12">A = G</text>
+<text x="578.0" y="488.0" class="tm" font-size="12" text-anchor="middle">G까지 거리 (m)</text>
+<text x="398" y="312.0" font-size="12" class="tm" text-anchor="middle" transform="rotate(-90 398 312.0)">A까지 거리 (m)</text>
+<circle cx="522.0" cy="312.0" r="6.5" class="fbg"/>
+<circle cx="522.0" cy="312.0" r="4.5" class="f1"/>
+<text x="532.0" y="304.0" class="b" font-size="12">1</text>
+<circle cx="480.0" cy="312.0" r="6.5" class="fbg"/>
+<circle cx="480.0" cy="312.0" r="4.5" class="f2"/>
+<text x="470.0" y="304.0" class="b" font-size="12" text-anchor="end">2</text>
+<circle cx="508.0" cy="298.0" r="6.5" class="fbg"/>
+<circle cx="508.0" cy="298.0" r="4.5" class="f1"/>
+<text x="498.0" y="290.0" class="b" font-size="12" text-anchor="end">3</text>
+<circle cx="550.0" cy="256.0" r="6.5" class="fbg"/>
+<circle cx="550.0" cy="256.0" r="4.5" class="f2"/>
+<text x="560.0" y="248.0" class="b" font-size="12">4</text>
+<circle cx="508.0" cy="340.0" r="6.5" class="fbg"/>
+<circle cx="508.0" cy="340.0" r="4.5" class="f1"/>
+<text x="518.0" y="332.0" class="b" font-size="12">9.14</text>
+<text x="24.0" y="518.0" class="t2" font-size="13">1–4는 테스트 9.13의 네 경우다. 9.12와 9.14도 같은 테스트의 점이다. 경계선 위의 점은</text>
+<text x="24.0" y="538.0" class="t2" font-size="13">Ground면 G, Air면 A를 고른다. 보정은 range 안의 A에만 붙으므로 55 m에서 경계가 꺾인다.</text>
+</svg>

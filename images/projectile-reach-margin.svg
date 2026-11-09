@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="438" viewBox="0 0 760 438" role="img" aria-labelledby="t d">
+<title id="t">소멸 한도 여유</title>
+<desc id="d">최대 사거리에서 쏜 탄이 명중까지 쓰는 비행 거리와 시간을 한도에 대한 비율로 보인다. 모든 유닛이 한도의 4분의 3 이하를 쓴다.</desc>
+<style>
+svg{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,0.12);--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--track:#cde2fb;--neutral:#f0efec}
+@media (prefers-color-scheme: dark){svg{--bg:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,0.12);--s1:#3987e5;--s2:#d95926;--s3:#199e70;--track:#0d366b;--neutral:#2c2c2a}}
+.frame{fill:var(--bg);stroke:var(--border)}
+text{font-family:-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif;fill:var(--ink);font-size:13px}
+.t2{fill:var(--ink2)} .tm{fill:var(--muted)} .b{font-weight:600} .tw{fill:#fff}
+.mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--axis);stroke-width:1;fill:none}
+.k{stroke:var(--ink2);stroke-width:1.5;fill:none}
+.km{stroke:var(--muted);stroke-width:1;fill:none}
+.l1,.l2,.l3,.lk{stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.l1{stroke:var(--s1)} .l2{stroke:var(--s2)} .l3{stroke:var(--s3)} .lk{stroke:var(--ink2)}
+.f1{fill:var(--s1)} .f2{fill:var(--s2)} .f3{fill:var(--s3)} .fk{fill:var(--ink2)}
+.fm{fill:var(--muted)} .fi{fill:var(--ink)} .fbg{fill:var(--bg)}
+.w1{fill:var(--s1);fill-opacity:.13} .w2{fill:var(--s2);fill-opacity:.13}
+.w3{fill:var(--s3);fill-opacity:.13} .wn{fill:var(--neutral)} .trk{fill:var(--track)}
+.r1{fill:var(--s1);fill-opacity:.22} .r2{fill:var(--s2);fill-opacity:.22}
+.dash{stroke-dasharray:5 4} .dot{stroke-dasharray:2 3}
+.ring{stroke:var(--bg);stroke-width:2}
+</style>
+<rect x="0.5" y="0.5" width="759" height="437" rx="10" class="frame"/>
+<text x="24.0" y="34.0" class="b" font-size="16">소멸 한도 여유: 명중까지 한도의 얼마를 쓰나 (§5.3, §3.2)</text>
+<text x="24.0" y="56.0" class="t2" font-size="13">직선탄: 최대 사거리에서 20 m/s로 곧장 달아나는 대상을 쏜다. 궤적: 최대 사거리의 실제 경로.</text>
+<text x="24.0" y="75.0" class="t2" font-size="13">막대 전체가 한도다. 칠한 부분이 명중까지 쓰는 양이다.</text>
+<text x="206.0" y="114.0" font-size="13" class="b"><tspan>비행 거리 / </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">max_travel_m</tspan></text>
+<text x="488.0" y="114.0" font-size="13" class="b"><tspan>비행 시간 / </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">lifetime_s</tspan></text>
+<text x="24.0" y="143.0" font-size="13">U02 Rifle Squad</text>
+<rect x="206.0" y="132.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="132.0" width="127.5" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="144.0" class="t2" font-size="12">67.5 / 90 m</text>
+<rect x="488.0" y="132.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="132.0" width="64.6" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="144.0" class="t2" font-size="12">0.38 / 1.0초</text>
+<text x="24.0" y="173.0" font-size="13">U03 Auto Cannon</text>
+<rect x="206.0" y="162.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="162.0" width="123.9" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="174.0" class="t2" font-size="12">58.3 / 80 m</text>
+<rect x="488.0" y="162.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="162.0" width="71.4" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="174.0" class="t2" font-size="12">0.42 / 1.0초</text>
+<text x="24.0" y="203.0" font-size="13">U04 Shield Guard</text>
+<rect x="206.0" y="192.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="192.0" width="108.8" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="204.0" class="t2" font-size="12">16.0 / 25 m</text>
+<rect x="488.0" y="192.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="192.0" width="68.0" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="204.0" class="t2" font-size="12">0.20 / 0.5초</text>
+<text x="24.0" y="233.0" font-size="13">U05 Fast Raider</text>
+<rect x="206.0" y="222.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="222.0" width="49.7" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="234.0" class="t2" font-size="12">11.7 / 40 m</text>
+<rect x="488.0" y="222.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="222.0" width="27.2" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="234.0" class="t2" font-size="12">0.08 / 0.5초</text>
+<text x="24.0" y="263.0" font-size="13">U06 Interceptor</text>
+<rect x="206.0" y="252.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="252.0" width="60.2" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="264.0" class="t2" font-size="12">70.8 / 200 m</text>
+<rect x="488.0" y="252.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="252.0" width="53.7" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="264.0" class="t2" font-size="12">0.79 / 2.5초</text>
+<text x="24.0" y="293.0" font-size="13">U07 Field Support</text>
+<rect x="206.0" y="282.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="282.0" width="119.0" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="294.0" class="t2" font-size="12">42.0 / 60 m</text>
+<rect x="488.0" y="282.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="282.0" width="59.5" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="294.0" class="t2" font-size="12">0.35 / 1.0초</text>
+<text x="24.0" y="323.0" font-size="13">U08 Railgun</text>
+<rect x="206.0" y="312.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="312.0" width="123.8" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="324.0" class="t2" font-size="12">94.7 / 130 m</text>
+<rect x="488.0" y="312.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="312.0" width="81.6" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="324.0" class="t2" font-size="12">0.24 / 0.5초</text>
+<text x="24.0" y="353.0" font-size="13">U09 Sky Bomber</text>
+<rect x="206.0" y="342.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="342.0" width="82.3" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="354.0" class="t2" font-size="12">96.8 / 200 m</text>
+<rect x="488.0" y="342.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="342.0" width="73.1" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="354.0" class="t2" font-size="12">2.15 / 5.0초</text>
+<text x="24.0" y="383.0" font-size="13">U10 Artillery Platform</text>
+<rect x="206.0" y="372.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="206.0" y="372.0" width="95.9" height="14.0" rx="4" class="f1"/>
+<text x="384.0" y="384.0" class="t2" font-size="12">146.6 / 260 m</text>
+<rect x="488.0" y="372.0" width="170.0" height="14.0" rx="4" class="trk"/>
+<rect x="488.0" y="372.0" width="75.6" height="14.0" rx="4" class="f1"/>
+<text x="666.0" y="384.0" class="t2" font-size="12">2.67 / 6.0초</text>
+<text x="24.0" y="420.0" class="tm" font-size="12">U06은 선회를 무시한 해석적 값이다(§2.2). 모든 유닛이 두 한도의 4분의 3 이하를 쓴다.</text>
+</svg>
