@@ -19,17 +19,17 @@
 
 ```text
 update_target(model, tick):
-if model.engaged and model.target.is_valid():
-return # 유지, 다시 고르지 않음 (D-20)
-if model.engaged:
-model.engaged = False # 대상이 죽거나 무효가 됨
-if not model.engaged:
-if (tick - model.last_retarget_tick) >= 8 or model.target is None:
-model.target = nearest_valid_enemy(model)
-model.last_retarget_tick = tick
-if model.target is not None:
-if distance(model, model.target) <= model.range:
-model.engaged = True
+    if model.engaged:
+        if model.target.is_valid() and distance(model, model.target) <= model.range:
+            return                              # 유지, 다시 고르지 않음 (D-20)
+        model.engaged = False                   # 대상이 죽거나 무효가 되거나 range를 벗어남
+        model.target = None                     # 아래에서 즉시 다시 고름
+    if model.target is None or not model.target.is_valid() \
+            or (tick - model.last_retarget_tick) >= 8:
+        model.target = nearest_valid_enemy(model)
+        model.last_retarget_tick = tick
+    if model.target is not None and distance(model, model.target) <= model.range:
+        model.engaged = True                    # 다시 고른 그 틱에도 교전할 수 있음
 ```
 
 대상이 없는 모델은 제자리에 있는다. 대상은 있지만 교전 중이 아닌 모델은 그 대상 쪽으로 움직인다. 교전 중인 모델은 무기가 준비되면 쏜다([§4](#4-공격-주기)). 같은 계열의 모델은 같은 틱에 같은 순서로 처리된다.
