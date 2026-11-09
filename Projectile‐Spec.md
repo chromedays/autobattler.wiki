@@ -98,7 +98,9 @@ distance(t) = ∫₀ᵗ v(τ) dτ, v(τ) = min(50 + 100τ, 120)
 distance(t) = 200을 풀면  →  t ≈ 1.87초
 ```
 
-- 55 m 떨어져 20 m/s로 곧장 멀어지는 대상: 요격 해 `distance(t) = 55 + 20t`는 t ≈ 0.79초, 비행 거리 ≈ 71 m. 해석적 확인일 뿐이며 선회와 충돌은 모델링하지 않았다.
+- 55 m 떨어져 20 m/s로 곧장 멀어지는 대상: 요격 해 `distance(t) = 55 + 20t`는 t ≈ 0.79초(`50t² + 30t − 55 = 0`의 양의 근), 비행 거리 ≈ 70.8 m. 해석적 확인일 뿐이며 선회와 충돌은 모델링하지 않았다.
+
+![Interceptor 미사일의 속력과 비행 거리. 0.7초에 최대 속도, 0.79초에 요격, 1.87초에 비행 거리 한도로 소멸한다](images/projectile-interceptor-flight.svg)
 
 ## 3. 스크립트 궤적 (U09 Sky Bomber, U10 Artillery Platform)
 
@@ -213,7 +215,7 @@ time_to_arc_endpoint(projectile)               # ScriptedArc만; 남은 호 길�
 | U03 Auto Cannon | 50 m | 140 m/s | 0.42초 | 58.3 m | 80 m | 1.0초 | 예 |
 | U04 Shield Guard | 12 m | 80 m/s | 0.20초 | 16.0 m | 25 m | 0.5초 | 예 |
 | U05 Fast Raider | 10 m | 140 m/s | 0.08초 | 11.7 m | 40 m | 0.5초 | 예 |
-| U06 Interceptor | 55 m | 50 → 120 m/s | 0.795초 | 70.9 m | 200 m | 2.5초 | 예 |
+| U06 Interceptor | 55 m | 50 → 120 m/s | 0.79초 | 70.8 m | 200 m | 2.5초 | 예 |
 | U07 Field Support | 35 m | 120 m/s | 0.35초 | 42.0 m | 60 m | 1.0초 | 예 |
 | U08 Railgun | 90 m | 400 m/s | 0.24초 | 94.7 m | 130 m | 0.5초 | 예 |
 
