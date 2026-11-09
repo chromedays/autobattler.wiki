@@ -265,11 +265,11 @@ target_loss_behavior: ContinueStraight
 | `launch_spread_deg` | 0 |
 | `aim_point_scatter_m` | 0 |
 | Inherited Velocity (CSV 열 아님) | 0 |
-| Gravity Scale | 0 |
+| `gravity_scale` | 0 |
 | Splash Falloff (CSV 열 아님) | 평탄: 반지름 안은 전부, 밖은 0 |
 | `piercing_count` | 0 |
 | `interceptable` | false |
-| Projectile HP | 쓰지 않음(CSV 열이며 항상 빔) |
+| `projectile_hp` | 쓰지 않음(CSV 열이며 항상 빔) |
 | `retargeting_allowed` | 유도 전용: `false` (비유도와 근접에는 기본값 없음) |
 | `target_priority` | `target_layer = Both`일 때: `Ground` |
 
