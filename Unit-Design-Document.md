@@ -85,15 +85,21 @@ SpawnSlot
 
 **[결정]** 참조 상태 기계([D-20](Implementation%E2%80%90Decisions#d-20-대상-유지), [D-21](Implementation%E2%80%90Decisions#d-21-사거리-측정과-정지-거리)). 겉으로 보이는 동작이 아래 전이 규칙과 같다면 구현은 상태를 더 써도 된다. `ModelDestroyed`는 모델 단위 상태다. 분대는 모델이 하나라도 살아 있는 동안 전투에 남는다.
 
-```text
-[라운드 시작: HP와 실드 HP 가득, 쿨다운 0으로 생성]
-v
-NoTarget --(유효한 적이 있음)--> Seeking --(대상이 사거리 안)--> Engaged
-^                              |  ^                              |
-|                              |  +----(대상이 사거리를 벗어남)---+
-+--------(유효한 적 없음)-------+                                 |
-+<-------------(대상이 죽거나 무효가 됨: 즉시 다시 고름)-------------+
-any --(틱 끝에 HP가 0이 됨)--> ModelDestroyed
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "살아 있는 모델" as Alive {
+        [*] --> NoTarget: 라운드 시작 (HP와 실드 HP 가득, 쿨다운 0)
+        NoTarget --> Seeking: 유효한 적이 있음
+        Seeking --> Seeking: 8틱마다, 또는 대상이 죽으면 즉시 다시 고름
+        Seeking --> NoTarget: 유효한 적이 없음
+        Seeking --> Engaged: 대상이 range 안
+        Engaged --> Seeking: 대상이 range를 벗어남, 또는 죽거나 무효가 됨
+        Engaged --> Engaged: 대상이 죽고 새 대상이 같은 틱에 range 안
+        Engaged --> NoTarget: 대상이 죽고 유효한 적이 없음
+    }
+    Alive --> ModelDestroyed: 틱 끝에 HP가 0이 됨
+    ModelDestroyed --> [*]
 ```
 
 **전이 규칙(규범, [전투 규칙 §2](Combat%E2%80%90Rules#2-대상-선택) 참고):**

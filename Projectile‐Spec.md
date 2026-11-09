@@ -40,12 +40,22 @@ p'          = p + v * dt
 
 `GuidedProjectile`(U06)에만 적용한다. 유도하지 않는 무기는 이 상태 기계를 실행하지 않는다.
 
-```text
-[ProjectileInstance마다의 상태 기계]
-PendingGuidance --지연 끝남--> Steering --대상 잃음 OR 파괴--> Terminal (직진, 조향 없음)
-|                |
-|                +--> 유도 시간 끝남 --> Terminal
-+--> (수명 또는 비행 거리 한도 끝남) --> Expired
+`ProjectileInstance`마다의 상태 기계:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> PendingGuidance: 발사
+    PendingGuidance --> Steering: guidance_delay_s 지남
+    Steering --> Terminal: 대상 잃음·파괴, 또는 유도 시간 끝남
+    PendingGuidance --> Expired: 수명 또는 비행 거리 한도
+    Steering --> Expired: 수명 또는 비행 거리 한도
+    Terminal --> Expired: 수명 또는 비행 거리 한도
+    Expired --> [*]
+    note right of Terminal
+        직진, 조향 없음.
+        다시 Steering으로 가지 않는다.
+    end note
 ```
 
 `Terminal`에 들어가면 조향하지 않는 상태가 **고정**된다. `retargeting_allowed = false`이므로 대상이 다시 나타나도 조향을 다시 시작하지 않는다.
