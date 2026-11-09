@@ -125,7 +125,7 @@ stateDiagram-v2
 tick(round):
     살아 있는 ModelInstance마다:  update_target(model, tick)    # 전투 규칙 §2
     살아 있는 ModelInstance마다:  move(model)                   # 전투 규칙 §3
-    separate(살아 있는 모든 모델)                               # 밀기를 모아 한 번에 적용
+    separate(살아 있는 모든 모델)                               # 같은 진영끼리 밀기를 모아 한 번에 적용
     살아 있는 ModelInstance마다:                                # 전투 규칙 §4–5
         if model.engaged and model.attack_cooldown <= 0:
             fire(model)                                         # 근접 타격은 지금 적용; 투사체 생성
