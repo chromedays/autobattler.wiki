@@ -75,8 +75,8 @@ rect.d = d                          # +z 방향 크기
 
 ```text
 rotate(f, k):                       # k in {0, 1, 2, 3}, 시계 방향 4분의 1 회전 횟수
-if k mod 2 == 1: return Footprint(w = f.d, d = f.w)   # w와 d를 바꿈
-else:            return f                              # 0도 또는 180도
+    if k mod 2 == 1: return Footprint(w = f.d, d = f.w)   # w와 d를 바꿈
+    else:            return f                              # 0도 또는 180도
 ```
 
 참고: 직사각형의 4분의 1 회전은 가로세로를 바꾸는 것이므로, 돌린 footprint도 칸 수는 같다. **[기본]** "가로" 방향은 "세로" 방향보다 모델을 옆으로(x 방향) 더 많이, 깊이로(z 방향) 더 적은 행으로 세운다([§5](#5-생성-위치-배정)). 배치 AI에게 이 차이는 메타데이터일 뿐이며 점유에는 영향을 주지 않는다.
@@ -87,18 +87,18 @@ else:            return f                              # 0도 또는 180도
 
 ```text
 rect_to_cells(rect): return { (x,z) for x in [rect.origin.x .. rect.origin.x + rect.w - 1]
-for z in [rect.origin.z .. rect.origin.z + rect.d - 1] }
-overlaps(rectA, rectB): return cells(rectA) ∩ cells(rectB) != {}
+                                    for z in [rect.origin.z .. rect.origin.z + rect.d - 1] }
+overlaps(rectA, rectB): return rect_to_cells(rectA) ∩ rect_to_cells(rectB) != {}
 ```
 
 배치는 놓는 쪽의 배치 구역([§1.1](#11-전장-구성)) 안에 있어야 한다. 구역을 벗어나는 footprint는 거절한다.
 
 ```text
 can_place(board, side, footprint, origin, k):
-r = rotate(footprint, k)                 # Footprint{w,d}
-candidate = Rect(origin, r.w, r.d)
-if not in_zone(board, side, candidate): return false
-return not any(overlaps(candidate, occ) for occ in board.occupied_rects)
+    r = rotate(footprint, k)                 # Footprint{w,d}
+    candidate = Rect(origin, r.w, r.d)
+    if not in_zone(board, side, candidate): return false
+    return not any(overlaps(candidate, occ) for occ in board.occupied_rects)
 ```
 
 `Rect`는 `origin`을 명시적으로 갖고, `Footprint`는 크기 쌍일 뿐이다. 회전은 크기만 바꾸며, 원점 칸은 호출하는 쪽이 정하거나 유지한다.
@@ -107,8 +107,8 @@ return not any(overlaps(candidate, occ) for occ in board.occupied_rects)
 
 ```text
 overlaps(rectA, rectB) =
-rectA.origin.x < rectB.origin.x + rectB.w AND rectA.origin.x + rectA.w > rectB.origin.x AND
-rectA.origin.z < rectB.origin.z + rectB.d AND rectA.origin.z + rectA.d > rectB.origin.z
+    rectA.origin.x < rectB.origin.x + rectB.w AND rectA.origin.x + rectA.w > rectB.origin.x AND
+    rectA.origin.z < rectB.origin.z + rectB.d AND rectA.origin.z + rectA.d > rectB.origin.z
 ```
 
 **[결정]** 거절은 사유와 함께 배치 UI에 알린다. 사유는 `OVERLAP`, `OUT_OF_BOUNDS`(놓는 쪽의 구역 밖), `LOCKED`(이전 라운드에 놓은 분대, [§6](#6-라운드-간-유지)) 중 하나다. 몰래 고치거나 옮기지 않는다.
@@ -121,17 +121,18 @@ rectA.origin.z < rectB.origin.z + rectB.d AND rectA.origin.z + rectA.d > rectB.o
 
 ```text
 spawn_points(rect, squad_size, altitude) -> [Vector3]      # 회전한 뒤의 rect; 결정론적
-W = rect.w * CellSize;  D = rect.d * CellSize           # 미터 단위 footprint 크기
-columns = ceil(sqrt(squad_size * W / D)), [1, squad_size]로 제한
-rows    = ceil(squad_size / columns)
-corner  = (rect.origin.x * CellSize, 0, rect.origin.z * CellSize)
-for i in 0 .. squad_size - 1:                            # 배치 순서 = 분대 안의 슬롯 순서 (D-03)
-row    = i div columns;  col = i mod columns
-in_row = min(columns, squad_size - row * columns)    # 다 차지 않은 마지막 행은 가운데로
-x = (col + 0.5 + (columns - in_row) / 2) * W / columns
-z = (row + 0.5) * D / rows
-yield corner + (x, altitude, z)                      # 공중은 altitude_m, 지상은 0
-spacing = min(W / columns, D / rows)
+    W = rect.w * CellSize;  D = rect.d * CellSize           # 미터 단위 footprint 크기
+    columns = ceil(sqrt(squad_size * W / D)), [1, squad_size]로 제한
+    rows    = ceil(squad_size / columns)
+    corner  = (rect.origin.x * CellSize, 0, rect.origin.z * CellSize)
+    for i in 0 .. squad_size - 1:                            # 배치 순서 = 분대 안의 슬롯 순서 (D-03)
+        row    = i div columns;  col = i mod columns
+        in_row = min(columns, squad_size - row * columns)    # 다 차지 않은 마지막 행은 가운데로
+        x = (col + 0.5 + (columns - in_row) / 2) * W / columns
+        z = (row + 0.5) * D / rows
+        yield corner + (x, altitude, z)                      # 공중은 altitude_m, 지상은 0
+
+spacing = min(W / columns, D / rows)                         # 아래 요구 사항의 생성 간격
 ```
 
 요구 사항:

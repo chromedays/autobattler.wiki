@@ -117,19 +117,19 @@ any --(틱 끝에 HP가 0이 됨)--> ModelDestroyed
 
 ```text
 tick(round):
-살아 있는 ModelInstance마다:  update_target(model, tick)      # 전투 규칙 §2
-살아 있는 ModelInstance마다:  move(model)                     # 전투 규칙 §3
-separate(살아 있는 모든 모델)                                 # 밀기를 모아 한 번에 적용
-살아 있는 ModelInstance마다:                                  # 전투 규칙 §4–5
-if model.engaged and model.attack_cooldown <= 0:
-fire(model)                         # 근접 타격은 지금 적용; 투사체 생성
-model.attack_cooldown = attack_interval                   # 발사할 때만 초기화
-model.attack_cooldown = max(0, model.attack_cooldown - dt)
-ProjectileInstance마다, 정해진 순서로 (모든 소유자, 발사자가 살아 있든 파괴됐든):
-advance_and_resolve(p, dt)              # 투사체 사양 §1–5; 피해는 전투 규칙 §6
-살아 있는 ModelInstance마다:  end_of_tick(model)              # HP 피해 적용; 죽음은 함께
-tick += 1
-if round_over(): 라운드 점수 계산                              # 전투 규칙 §8
+    살아 있는 ModelInstance마다:  update_target(model, tick)    # 전투 규칙 §2
+    살아 있는 ModelInstance마다:  move(model)                   # 전투 규칙 §3
+    separate(살아 있는 모든 모델)                               # 밀기를 모아 한 번에 적용
+    살아 있는 ModelInstance마다:                                # 전투 규칙 §4–5
+        if model.engaged and model.attack_cooldown <= 0:
+            fire(model)                                         # 근접 타격은 지금 적용; 투사체 생성
+            model.attack_cooldown = attack_interval             # 발사할 때만 초기화
+        model.attack_cooldown = max(0, model.attack_cooldown - dt)   # 매 틱, 발사한 틱에도
+    ProjectileInstance마다, 정해진 순서로 (모든 소유자, 발사자가 살아 있든 파괴됐든):
+        advance_and_resolve(p, dt)                              # 투사체 사양 §1–5; 피해는 전투 규칙 §6
+    살아 있는 ModelInstance마다:  end_of_tick(model)            # HP 피해 적용; 죽음은 함께
+    tick += 1
+    if round_over(): 라운드 점수 계산                            # 전투 규칙 §8
 ```
 
 실드 피격은 피해 사건이 생기는 순서대로 실드 HP를 즉시 바꾼다. HP 피해는 `end_of_tick`까지 보류되므로, 이번 틱에 죽는 모델도 이번 틱의 공격은 한다. 이번 틱에 생긴 투사체는 같은 틱에 전진한다.
@@ -138,12 +138,13 @@ if round_over(): 라운드 점수 계산                              # 전투 �
 
 ```text
 unit_stats.csv
-v
+   |
+   v
 UnitDefinition (불변)
-+---> SquadInstance (매치 내내 자기 footprint에 유지)
-+---> ModelInstance[0..squad_size-1] (매 라운드 다시 생성)
-+---> WeaponInstance
-+---> ProjectileInstance[0..*] (일제 사격마다)
+   +---> SquadInstance (매치 내내 자기 footprint에 유지)
+            +---> ModelInstance[0..squad_size-1] (매 라운드 다시 생성)
+                     +---> WeaponInstance
+                              +---> ProjectileInstance[0..*] (일제 사격마다)
 ```
 
 **개수 관계:**

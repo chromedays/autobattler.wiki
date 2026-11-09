@@ -10,7 +10,7 @@
 
 ```text
 aim = predict_intercept_position(p, p.target)  if target_leading     # §2.1 계약, 등속
-p.target.hitbox_center                   otherwise
+      p.target.hitbox_center                   otherwise
 v   = normalize(aim - p.position) * initial_speed_mps
 p'  = p + v * dt
 ```
@@ -24,8 +24,8 @@ p'  = p + v * dt
 ```text
 speed(t+dt) = min(speed(t) + forward_acceleration_mps2 * dt, max_speed_mps)
 heading     = 현재 비행 방향 (§2의 유도 갱신만 바꿈)
-v          = heading * speed(t+dt)
-p'         = p + v * dt
+v           = heading * speed(t+dt)
+p'          = p + v * dt
 ```
 
 초기 상태: `v0 = launch_direction * initial_speed_mps`. 유도가 꺼져 있으면(`guidance_delay_s` 전이나 대상을 잃은 뒤) 방향은 그대로이고 속도 갱신만 적용된다.
@@ -52,18 +52,18 @@ PendingGuidance --지연 끝남--> Steering --대상 잃음 OR 파괴--> Termina
 
 ```text
 update_guidance(p, dt):                         # 선회 속도 제한 조향 [결정]
-if p.state == Terminal: return              # 고정됨; 조향은 다시 시작하지 않음
-if p.age < guidance_delay_s: return         # 지연 전: 발사 방향으로 비행
-if p.current_target == null or not p.current_target.alive:
-p.state = Terminal                       # 고정; 현재 방향으로 계속
-return
-# PredictiveInterception (CSV guidance_mode):
-intercept = predict_intercept_position(p, p.current_target)
-desired   = normalize(intercept - p.position)
-current   = normalize(p.velocity)
-max_turn  = turn_rate_deg_s * (π / 180) * dt
-new_dir   = rotate_toward(current, desired, max_turn)
-p.velocity = new_dir * p.speed               # 방향 갱신; 속도는 §1.2에서
+    if p.state == Terminal: return              # 고정됨; 조향은 다시 시작하지 않음
+    if p.age < guidance_delay_s: return         # 지연 전: 발사 방향으로 비행
+    if p.current_target == null or not p.current_target.alive:
+        p.state = Terminal                      # 고정; 현재 방향으로 계속
+        return
+    # PredictiveInterception (CSV guidance_mode):
+    intercept = predict_intercept_position(p, p.current_target)
+    desired   = normalize(intercept - p.position)
+    current   = normalize(p.velocity)
+    max_turn  = turn_rate_deg_s * (π / 180) * dt
+    new_dir   = rotate_toward(current, desired, max_turn)
+    p.velocity = new_dir * p.speed              # 방향 갱신; 속도는 §1.2에서
 ```
 
 - **[결정]** 조향에는 선회 속도 제한이 있다. 방향은 원하는 방향 쪽으로 초당 최대 `turn_rate_deg_s`만큼 돈다. 속도는 `forward_acceleration_mps2` / `max_speed_mps`로 따로 정한다.
@@ -166,10 +166,10 @@ query_hit(p, start: Vector3, end: Vector3) -> hit(t) | miss
 투사체마다:
 
 ```text
-age              = 생성된 뒤 지난 초
+age               = 생성된 뒤 지난 초
 distance_traveled = ∫ |v| dt
 expired = (age >= lifetime_s)
-OR (distance_traveled >= max_travel_m)  max_travel_m이 있을 때
+          OR (distance_traveled >= max_travel_m)    # max_travel_m이 있을 때
 ```
 
 - **[결정]** `lifetime_s`와 `max_travel_m`이 둘 다 있으면 먼저 닿는 쪽에서 소멸한다. 우선순위는 없고 둘 다 검사한다.
@@ -182,10 +182,10 @@ OR (distance_traveled >= max_travel_m)  max_travel_m이 있을 때
 
 ```text
 permitted_dt = min(
-requested_dt,
-lifetime_s - age,
-time_to_remaining_travel_budget(projectile),   # 가속과 속도 상한을 포함한 이동 적분기 사용
-time_to_arc_endpoint(projectile)               # ScriptedArc만; 남은 호 길이 / 일정 속력; 그 밖에는 +inf
+    requested_dt,
+    lifetime_s - age,
+    time_to_remaining_travel_budget(projectile),   # 가속과 속도 상한을 포함한 이동 적분기 사용
+    time_to_arc_endpoint(projectile)               # ScriptedArc만; 남은 호 길이 / 일정 속력; 그 밖에는 +inf
 )
 ```
 

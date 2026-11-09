@@ -97,11 +97,11 @@ nearest_valid_enemy(model):
 
 ```text
 def apply_damage(target, raw_damage, source_model, tick):
-if target.shield > 0:
-target.shield = max(0, target.shield - raw_damage)
-return # 실드 피격에는 방어력을 적용하지 않음 (D-05)
-hp_damage = max(1, raw_damage - target.armor)
-target.pending_hp_damage += hp_damage
+    if target.shield > 0:
+        target.shield = max(0, target.shield - raw_damage)
+        return                                  # 실드 피격에는 방어력을 적용하지 않음 (D-05)
+    hp_damage = max(1, raw_damage - target.armor)
+    target.pending_hp_damage += hp_damage
 ```
 
 ## 7. 범위 피해
